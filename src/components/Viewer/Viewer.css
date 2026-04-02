@@ -1,0 +1,115 @@
+/* Viewer Container */
+.viewer-container {
+  padding: 24px;
+  height: 70vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #0f172a; /* Dark slate blue */
+  color: #f8fafc;
+  box-sizing: border-box;
+}
+
+.viewer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.viewer-header h2 {
+  margin: 0;
+  font-size: 1.2rem;
+  font-family: 'Inter', system-ui, sans-serif;
+  letter-spacing: -0.025em;
+  color: #e2e8f0;
+}
+
+.viewer-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  min-height: 0; 
+}
+
+.canvas-wrapper {
+  background: #020617; /* Near black */
+  border-radius: 16px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #1e293b;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.4);
+  transition: border-color 0.3s ease;
+}
+
+.canvas-wrapper.optimized {
+  border: 2px solid #3b82f6; 
+}
+
+.view-label {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 10;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #f8fafc;
+  background: rgba(30, 41, 59, 0.8);
+  backdrop-filter: blur(4px);
+  padding: 6px 12px;
+  border-radius: 6px;
+  text-transform: uppercase;
+  pointer-events: none; 
+}
+
+.view-label.blue {
+  color: #3b82f6;
+  border-left: 2px solid #3b82f6;
+}
+
+.viewer-status-msg {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: #94a3b8;
+  font-size: 0.9rem;
+}
+
+.download-btn {
+  background-color: #059669;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 8px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.download-btn:hover:not(:disabled) {
+  background-color: #10b981;
+  transform: translateY(-1px);
+}
+
+.download-btn:disabled {
+  background-color: #334155;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.spinner {
+  width: 30px;
+  height: 30px;
+  border: 3px solid rgba(255, 255, 255, 0.1);
+  border-top-color: #3b82f6;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 12px;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
